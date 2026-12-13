@@ -29,3 +29,7 @@ The `feature/validation` branch adds positive-amount validation in toCents and a
 ## Quick check
 
 Add Lunch for 12.50 in Food, then Train for 3.00 in Travel. The total should be $15.50 and the largest should be Lunch at $12.50. Try a blank description, zero, a negative amount, and letters; each should show a red message without adding an expense. Adding a valid expense afterward should clear the error styling. The list resets on reload.
+
+## Repository
+
+https://github.com/Jah-Fyahh/it2440-expense-tracker
