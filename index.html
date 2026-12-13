@@ -28,25 +28,13 @@
   <h2>Summary</h2>
   <div id="summary"></div>
   <script type="module">
+    import { renderRows, renderSummary } from "./src/render.js";
+
     import { total, totalsByCategory, largest } from "./src/analysis.js";
 
     import { formatCurrency, toCents } from "./src/money.js";
 
     const expenses = [];
-    function renderRows(items) {
-      const list = document.querySelector("#expenseList");
-      list.replaceChildren();
-      items.forEach(item => {
-        const row = document.createElement("li");
-        row.textContent = `${item.description} — ${item.category}: ${formatCurrency(item.cents)}`;
-        list.appendChild(row);
-      });
-    }
-    function renderSummary(items) {
-      const best = largest(items);
-      const categories = Object.entries(totalsByCategory(items)).map(([name, cents]) => `${name}: ${formatCurrency(cents)}`).join(" | ");
-      document.querySelector("#summary").textContent = `Total: ${formatCurrency(total(items))}. Largest: ${best ? best.description + " " + formatCurrency(best.cents) : "None"}. ${categories}`;
-    }
     document.querySelector("#addBtn").addEventListener("click", () => {
       const description = document.querySelector("#description").value.trim();
       const cents = toCents(document.querySelector("#amount").value);
