@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <style>
+    body { font-family: sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    label { display: block; margin-top: 1rem; }
+    input, select, button { font: inherit; padding: .4rem; max-width: 100%; }
+    .err { color: #b00020; font-weight: bold; }
+    :focus-visible { outline: 3px solid #734800; outline-offset: 2px; }
+    li { margin: .5rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Expense Tracker</h1>
+  <label for="description">Description</label>
+  <input id="description" type="text">
+  <label for="amount">Amount in dollars</label>
+  <input id="amount" type="text" inputmode="decimal">
+  <label for="category">Category</label>
+  <select id="category"><option>Food</option><option>Travel</option><option>Other</option></select>
+  <p><button id="addBtn" type="button">Add expense</button></p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <h2>Expenses</h2>
+  <ul id="expenseList"></ul>
+  <h2>Summary</h2>
+  <div id="summary"></div>
+  <script>
+    const expenses = [];
+    function formatCurrency(cents) { return "$" + (cents / 100).toFixed(2); }
+    function toCents(amount) { return Math.round(Number(amount) * 100); }
+    function total(items) { return items.reduce((sum, item) => sum + item.cents, 0); }
+    function totalsByCategory(items) {
+      return items.reduce((groups, item) => { groups[item.category] = (groups[item.category] || 0) + item.cents; return groups; }, {});
+    }
+    function largest(items) { return items.reduce((best, item) => !best || item.cents > best.cents ? item : best, null); }
+    function renderRows(items) {
+      const list = document.querySelector("#expenseList");
+      list.replaceChildren();
+      items.forEach(item => {
+        const row = document.createElement("li");
+        row.textContent = `${item.description} — ${item.category}: ${formatCurrency(item.cents)}`;
+        list.appendChild(row);
+      });
+    }
+    function renderSummary(items) {
+      const best = largest(items);
+      const categories = Object.entries(totalsByCategory(items)).map(([name, cents]) => `${name}: ${formatCurrency(cents)}`).join(" | ");
+      document.querySelector("#summary").textContent = `Total: ${formatCurrency(total(items))}. Largest: ${best ? best.description + " " + formatCurrency(best.cents) : "None"}. ${categories}`;
+    }
+    document.querySelector("#addBtn").addEventListener("click", () => {
+      const description = document.querySelector("#description").value.trim();
+      const cents = toCents(document.querySelector("#amount").value);
+      const category = document.querySelector("#category").value;
+      expenses.push({ description, cents, category });
+      renderRows(expenses);
+      renderSummary(expenses);
+      document.querySelector("#message").textContent = "Expense added.";
+    });
+    renderRows(expenses);
+    renderSummary(expenses);
+  </script>
+</body>
+</html>
