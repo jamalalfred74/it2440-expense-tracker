@@ -32,4 +32,4 @@ Add Lunch for 12.50 in Food, then Train for 3.00 in Travel. The total should be 
 
 ## Repository
 
-https://github.com/Jah-Fyahh/it2440-expense-tracker
+https://github.com/jamalalfred74/it2440-expense-tracker
