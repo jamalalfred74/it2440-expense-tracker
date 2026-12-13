@@ -33,3 +33,5 @@ Add Lunch for 12.50 in Food, then Train for 3.00 in Travel. The total should be 
 ## Repository
 
 https://github.com/jamalalfred74/it2440-expense-tracker
+
+The completed code opens on the default `coursework` branch on GitHub. It contains the original local main branch and its validation merge. The separate GitHub main branch keeps the browser-upload backup.

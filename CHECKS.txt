@@ -16,3 +16,5 @@ The original Expense Tracker starter was not found. This project's first commit 
 The saved first-commit page was compared in the browser after refactoring; an initial browser run before refactoring was not recorded.
 Chrome logged a message-channel error during testing; its source was not confirmed. No failed app interactions were observed.
 Repository URL: https://github.com/jamalalfred74/it2440-expense-tracker
+
+Publication verified: the public default branch is coursework; its commit and the feature/validation branch matched the local project.
