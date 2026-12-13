@@ -28,14 +28,11 @@
   <h2>Summary</h2>
   <div id="summary"></div>
   <script type="module">
+    import { total, totalsByCategory, largest } from "./src/analysis.js";
+
     import { formatCurrency, toCents } from "./src/money.js";
 
     const expenses = [];
-    function total(items) { return items.reduce((sum, item) => sum + item.cents, 0); }
-    function totalsByCategory(items) {
-      return items.reduce((groups, item) => { groups[item.category] = (groups[item.category] || 0) + item.cents; return groups; }, {});
-    }
-    function largest(items) { return items.reduce((best, item) => !best || item.cents > best.cents ? item : best, null); }
     function renderRows(items) {
       const list = document.querySelector("#expenseList");
       list.replaceChildren();
