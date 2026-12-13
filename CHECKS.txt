@@ -1,0 +1,18 @@
+Checks completed
+
+Served over HTTP and opened in Chrome.
+Added Lunch ($12.50, Food), Train ($3.00, Travel), and Snack ($2.50, Food).
+Result: total $18.00, Food $15.00, Travel $3.00, largest Lunch $12.50.
+Compared rows and summary with the first-commit single-file version: they matched.
+Blank description, zero, negative, and letter amounts showed errors without adding rows.
+A valid amount after an error cleared the err class and added the expense.
+Node calculation suite: 4 tests passed, 0 failed.
+money.js and analysis.js contain no document or querySelector text.
+Five modules, named and default exports, and a merged feature/validation branch are present.
+
+Limits
+
+The original Expense Tracker starter was not found. This project's first commit uses a separately written version.
+The saved first-commit page was compared in the browser after refactoring; an initial browser run before refactoring was not recorded.
+Chrome logged a message-channel error during testing; its source was not confirmed. No failed app interactions were observed.
+GitHub publishing is pending browser sign-in. Do not treat a proposed repository name as a published URL.
