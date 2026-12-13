@@ -27,10 +27,10 @@
   <ul id="expenseList"></ul>
   <h2>Summary</h2>
   <div id="summary"></div>
-  <script>
+  <script type="module">
+    import { formatCurrency, toCents } from "./src/money.js";
+
     const expenses = [];
-    function formatCurrency(cents) { return "$" + (cents / 100).toFixed(2); }
-    function toCents(amount) { return Math.round(Number(amount) * 100); }
     function total(items) { return items.reduce((sum, item) => sum + item.cents, 0); }
     function totalsByCategory(items) {
       return items.reduce((groups, item) => { groups[item.category] = (groups[item.category] || 0) + item.cents; return groups; }, {});
