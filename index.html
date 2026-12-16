@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Expense Tracker</title>
+    <style>
+      body { font-family: sans-serif; max-width: 44rem; margin: 2rem auto; line-height: 1.6; }
+      input, select { padding: 0.4rem; margin-right: 0.5rem; }
+      table { border-collapse: collapse; width: 100%; margin-top: 1.5rem; }
+      th, td { border-bottom: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+      #summary { margin-top: 1rem; padding: 1rem; background: #f4f4f4; border-radius: 6px; }
+      .err { color: #b00020; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <h1>Expense Tracker</h1>
+
+    <input id="desc" placeholder="Description" />
+    <input id="amount" type="number" placeholder="Amount" step="0.01" />
+    <select id="category">
+      <option>Food</option><option>Transport</option><option>Books</option><option>Other</option>
+    </select>
+    <button id="addBtn">Add</button>
+
+    <div id="message"></div>
+    <table><thead><tr><th>Description</th><th>Category</th><th>Amount</th></tr></thead>
+      <tbody id="rows"></tbody></table>
+    <div id="summary"></div>
+
+    <script>
+      const expenses = [];
+
+      function formatCurrency(cents) {
+        return "$" + (cents / 100).toFixed(2);
+      }
+
+      function toCents(dollarString) {
+        return Math.round(Number(dollarString) * 100);
+      }
+
+      function total(list) {
+        return list.reduce((sum, e) => sum + e.cents, 0);
+      }
+
+      function totalsByCategory(list) {
+        const out = {};
+        for (const e of list) {
+          out[e.category] = (out[e.category] || 0) + e.cents;
+        }
+        return out;
+      }
+
+      function largest(list) {
+        if (list.length === 0) return null;
+        return list.reduce((max, e) => (e.cents > max.cents ? e : max));
+      }
+
+      function renderRows(list) {
+        document.querySelector("#rows").innerHTML = "";
+        for (const e of list) {
+          const tr = document.createElement("tr");
+          const d = document.createElement("td"); d.textContent = e.description;
+          const c = document.createElement("td"); c.textContent = e.category;
+          const a = document.createElement("td"); a.textContent = formatCurrency(e.cents);
+          tr.append(d, c, a);
+          document.querySelector("#rows").append(tr);
+        }
+      }
+
+      function renderSummary(list) {
+        const byCat = totalsByCategory(list);
+        const biggest = largest(list);
+        let text = "Total: " + formatCurrency(total(list)) + "\n";
+        for (const cat in byCat) {
+          text += cat + ": " + formatCurrency(byCat[cat]) + "\n";
+        }
+        if (biggest) text += "Largest: " + biggest.description + " (" + formatCurrency(biggest.cents) + ")";
+        const el = document.querySelector("#summary");
+        el.textContent = text;
+        el.style.whiteSpace = "pre-line";
+      }
+
+      document.querySelector("#addBtn").addEventListener("click", () => {
+        const description = document.querySelector("#desc").value.trim();
+        const cents = toCents(document.querySelector("#amount").value);
+        const category = document.querySelector("#category").value;
+        expenses.push({ description, cents, category });
+        renderRows(expenses);
+        renderSummary(expenses);
+        document.querySelector("#desc").value = "";
+        document.querySelector("#amount").value = "";
+      });
+    </script>
+  </body>
+</html>
