@@ -27,16 +27,11 @@
       <tbody id="rows"></tbody></table>
     <div id="summary"></div>
 
-    <script>
+    <script type="module">
+      import { formatCurrency, toCents } from "./src/money.js";
       const expenses = [];
 
-      function formatCurrency(cents) {
-        return "$" + (cents / 100).toFixed(2);
-      }
 
-      function toCents(dollarString) {
-        return Math.round(Number(dollarString) * 100);
-      }
 
       function total(list) {
         return list.reduce((sum, e) => sum + e.cents, 0);
