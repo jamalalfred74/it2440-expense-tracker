@@ -3,5 +3,14 @@ export function formatCurrency(cents) {
 }
 
 export function toCents(dollarString) {
-  return Math.round(Number(dollarString) * 100);
+  const amount = Number(dollarString);
+  if ((typeof dollarString !== "string" && typeof dollarString !== "number") ||
+      !Number.isFinite(amount) || amount <= 0) {
+    throw new Error("Please enter an amount greater than zero.");
+  }
+  const cents = Math.round(amount * 100);
+  if (!Number.isSafeInteger(cents) || cents < 1) {
+    throw new Error("Please enter an amount of at least $0.01 within the supported range.");
+  }
+  return cents;
 }
