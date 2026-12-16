@@ -27,29 +27,6 @@
       <tbody id="rows"></tbody></table>
     <div id="summary"></div>
 
-    <script type="module">
-      import { toCents } from "./src/money.js";
-      import { renderRows, renderSummary } from "./src/render.js";
-
-      const expenses = [];
-
-
-
-
-
-
-
-
-      document.querySelector("#addBtn").addEventListener("click", () => {
-        const description = document.querySelector("#desc").value.trim();
-        const cents = toCents(document.querySelector("#amount").value);
-        const category = document.querySelector("#category").value;
-        expenses.push({ description, cents, category });
-        renderRows(expenses);
-        renderSummary(expenses);
-        document.querySelector("#desc").value = "";
-        document.querySelector("#amount").value = "";
-      });
-    </script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>
