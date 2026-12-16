@@ -1,0 +1,7 @@
+Instructor starter checked in Chrome before refactoring: Lunch, Food, 12.50 produced a $12.50 row and summary, then cleared both fields.
+Refactored modules checked over HTTP with the same input: matching row, summary, and cleared fields; no JavaScript errors observed.
+Validation checked in Chrome: blank description, blank amount, zero, and a negative amount each showed an err message and added no row.
+Recovery checked in Chrome: valid entries after those errors cleared the message and err class.
+Summary checked in Chrome: Lunch $12.50 in Food and Train $3.00 in Transport produced a $15.50 total, the correct category totals, and Lunch as the largest expense.
+node --test: 4 passed, 0 failed. Tests cover money conversion, invalid amounts, totals, category totals, largest expense, empty lists, and calculation-module boundaries.
+The first commit preserves the updated assignment's original starter. The prior substitute project remains on the coursework branch.
